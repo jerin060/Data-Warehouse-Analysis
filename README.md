@@ -1,66 +1,75 @@
-<div align="center">
+# 📊 Retail Analytics Dashboard
 
+**Turning raw sales data into clear business answers with SQL Server and Power BI.**
 
-# 📊 Retail Analytics Data Warehouse & Business Intelligence Dashboard
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat&logo=microsoftsqlserver&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
 
-### End-to-End Business Intelligence Solution using SQL Server & Power BI
+![Executive overview dashboard](images/overview.png)
 
-[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat\&logo=microsoftsqlserver\&logoColor=white)]()
-[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat\&logo=powerbi\&logoColor=black)]()
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat\&logo=github\&logoColor=white)]()
-[![Analytics](https://img.shields.io/badge/Analytics-RFM%20Segmentation-success)]()
+## 💡 Key Findings
 
-</div>
+- 🚲 **Bikes drive the business:** about 96% of revenue.
+- 📈 **2013 was the biggest year:** revenue of 16.3M, nearly 3 times that of 2012.
+- 🌏 **Two markets lead:** the United States and Australia bring in about 63% of revenue.
+- 🏆 **11% of customers are Champions**, while 12% are At Risk.
 
----
+## ❓ What It Answers
 
-# 🌟 Project Overview
+| Area      | Question                                  |
+| --------- | ----------------------------------------- |
+| Sales     | How much are we selling, and is it growing? |
+| Products  | Which products and categories earn the most? |
+| Customers | Who are our best customers?               |
+| Retention | Which customers might we lose?            |
 
-This project demonstrates the complete lifecycle of a modern Business Intelligence solution using SQL Server and Power BI.
-
-The project transforms raw CRM and ERP datasets into analytics-ready reporting models through data warehousing, advanced SQL analysis, customer segmentation, and interactive dashboards.
-
-The solution focuses on:
-
-* Sales Performance Analytics
-* Customer Analytics
-* Product Analytics
-* RFM Customer Segmentation
-* Executive Reporting
-* Business KPI Monitoring
-
----
-![Data Model](images/overview.png)
-![Data Model](images/customer_analysis.png)
-![Data Model](images/product_dashboard.png)
-![Data Model](images/rfm_dashboard.png)
-
----
-
-
-# 🏗️ Project Architecture
+## ⚙️ How It Works
 
 ```text
- Gold Layer
- (Business Ready Data)
-        │
-        ▼
- SQL Analytics
- (EDA & Advanced Analysis)
-        │
-        ▼
- Customer Report
- Product Report
- RFM Report
-        │
-        ▼
- Power BI Dashboard
+CRM + ERP data → Clean tables → SQL analysis → Power BI dashboard
 ```
 
----
+## 🎯 Customer Groups (RFM)
 
-# 📂 Repository Structure
+Customers are grouped by **Recency** (last purchase), **Frequency** (how often) and **Monetary** value (how much they spend).
 
+| Group        | Meaning                              |
+| ------------ | ------------------------------------ |
+| 🏆 Champions | Best customers: recent, frequent, high spend |
+| ⭐ Loyal      | Buy regularly                        |
+| 👥 Regular   | Average buying activity              |
+| ⚠️ At Risk   | Have not bought in a while           |
+
+## 📈 Dashboards
+
+**Customers:** who buys, and how much
+![Customer dashboard](images/customer_analysis.png)
+
+**Products:** what sells best
+![Product dashboard](images/product_dashboard.png)
+
+**RFM:** which customers to reward or win back
+![RFM dashboard](images/rfm_dashboard.png)
+
+## 🗄️ Data Model
+
+A star schema: one sales table linked to customer, product and RFM reports.
+
+![Data model](images/data_model.png)
+
+## 🧠 Skills Shown
+
+- **SQL:** joins, CTEs, CASE, views, window and ranking functions
+- **Analysis:** trends, running totals, moving averages, segmentation, category share
+- **BI:** star schema, KPI reporting, dashboard design
+
+## 🚀 Run It
+
+1. Run `scripts/db_init.sql` in SSMS (check the file paths inside it first).
+2. Run `scripts/EDA_analysis.sql`, then `scripts/Advance_Query.sql`.
+3. Open `powerbi/Retail_Analytics_Dashboard.pbix` in Power BI Desktop and connect it to your server.
+
+## 📂 Files
 ```text
 Data-Warehouse-Analysis/
 │
@@ -88,241 +97,10 @@ Data-Warehouse-Analysis/
 └── README.md
 ```
 
----
+## 👩‍💻 Author
 
-# 🗄️ Data Model
+**Jarin Akther** · Data Analytics & Business Intelligence
 
-The analytical model follows a Star Schema design.
+## 📚 Credit
 
-### Fact Table
-
-| Table           |
-| --------------- |
-| gold.fact_sales |
-
-### Reporting Tables
-
-| Table            |
-| ---------------- |
-| customer_reports |
-| products_report  |
-| rfm_report       |
-
----
-
-# 📊 Power BI Data Model
-
-![Data Model](images/data_model.png)
-
-The model is built around the `gold.fact_sales` table and connected to customer, product, and RFM reporting views for business analysis and dashboarding.
-
----
-
-# 🔍 SQL Analytics
-
-## Exploratory Data Analysis (EDA)
-
-The following analyses were performed:
-
-### Sales Analysis
-
-* Total Revenue
-* Total Orders
-* Revenue Trend
-* Monthly Sales Trend
-* Revenue by Category
-
-### Customer Analysis
-
-* Top Customers
-* Customer Lifetime Value
-* Customer Segmentation
-* Customer Activity
-
-### Product Analysis
-
-* Top Products
-* Product Revenue
-* Product Performance
-* Product Lifecycle Analysis
-
----
-
-# 📈 Advanced Analytics
-
-## Change Over Time Analysis
-
-* Revenue Trends
-* Order Trends
-* Customer Trends
-
-## Cumulative Analysis
-
-* Running Revenue
-* Running Orders
-* Moving Averages
-
-## Performance Analysis
-
-* Best Performing Products
-* Underperforming Products
-* Sales Growth Analysis
-
-## Segmentation Analysis
-
-* Customer Segmentation
-* Product Segmentation
-
-## Part-to-Whole Analysis
-
-* Category Contribution
-* Revenue Distribution
-
----
-
-# 🎯 RFM Customer Segmentation
-
-RFM Analysis was implemented to identify customer purchasing behavior.
-
-| Metric    | Description                       |
-| --------- | --------------------------------- |
-| Recency   | How recently a customer purchased |
-| Frequency | How often a customer purchases    |
-| Monetary  | How much a customer spends        |
-
-### Customer Segments
-
-* 🏆 Champions
-* ⭐ Loyal Customers
-* ⚠️ At Risk
-* 👥 Regular Customers
-
-This segmentation helps identify high-value customers and potential retention opportunities.
-
----
-
-# 📊 Dashboard Pages
-
-## Executive Dashboard
-
-Business KPI overview for management.
-
-Features:
-
-* Total Revenue
-* Total Orders
-* Total Customers
-* Average Order Value
-* Revenue Trend
-* Revenue by Category
-* Top Products
-* Top Customers
-
----
-
-## Customer Dashboard
-
-Customer behavior and segmentation analysis.
-
-Features:
-
-* Customer Segments
-* Customer Demographics
-* Customer Revenue Analysis
-* Top Customers
-* Customer Activity Metrics
-
----
-
-## Product Dashboard
-
-Product performance monitoring.
-
-Features:
-
-* Product Segments
-* Top Products
-* Revenue by Category
-* Product Profitability
-* Product Lifecycle Metrics
-
----
-
-## RFM Dashboard
-
-Advanced customer segmentation dashboard.
-
-Features:
-
-* Champions
-* Loyal Customers
-* At Risk Customers
-* Regular Customers
-* Customer Segment Distribution
-
----
-
-# 🛠️ Technologies Used
-
-| Tool       | Purpose                    |
-| ---------- | -------------------------- |
-| SQL Server | Data Warehouse Development |
-| SSMS       | SQL Development            |
-| Power BI   | Dashboard Development      |
-| GitHub     | Version Control            |
-| SQL        | Analytics & Reporting      |
-
----
-
-# 🧠 SQL Concepts Applied
-
-### Data Warehousing
-
-* Gold Layer
-* Star Schema Design
-
-### SQL Analytics
-
-* Joins
-* Aggregations
-* CTEs
-* CASE Statements
-* Views
-* Window Functions
-* Ranking Functions
-* RFM Segmentation
-
----
-
-# 📌 Key Business Insights
-
-* Identified highest revenue-generating products.
-* Segmented customers using RFM methodology.
-* Analyzed product lifecycle performance.
-* Measured customer purchasing behavior.
-* Created executive-level KPI reporting.
-* Built interactive analytical dashboards for business decision-making.
-
----
-
-# 👨‍💻 Author
-
-**Jarin Akther**
-
-Data Analytics | Business Intelligence | SQL | Power BI
-
-GitHub: https://github.com/YOUR_USERNAME
-
----
-
-## 📚 Reference
-
-This project is based on the **Data Warehouse Project** from the **Data with Baraa SQL Course** (https://github.com/DataWithBaraa/sql-data-warehouse-project.git). The original project provides the CRM/ERP datasets and data warehouse architecture, while this repository focuses on SQL analytics, RFM segmentation, and Power BI dashboard development.
-
----
-
-<div align="center">
-
-⭐ If you found this project useful, consider giving it a star!
-
-</div>
+Datasets and warehouse design come from [Data with Baraa's SQL Data Warehouse Project](https://github.com/DataWithBaraa/sql-data-warehouse-project). This repository adds SQL analytics, RFM segmentation and Power BI dashboards.
